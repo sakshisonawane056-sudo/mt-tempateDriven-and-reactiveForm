@@ -1,0 +1,92 @@
+
+
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+
+      <div class="card shadow border-0">
+        <div class="card-header bg-dark text-white py-3">
+          <h2 class="mb-1"><i class="fa-regular fa-file-lines"></i>Template Driven Form</h2>
+        </div>
+
+        <div class="card-body p-4">
+
+          <form #signUpform="ngForm" (ngSubmit)="Onsign()">
+            <div class="form-group mb-3">
+              <label for="Username">Username <span class="text-danger">*</span></label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="Username" 
+                id="Username"
+                placeholder="Enter username"
+                minlength="5"
+                pattern="[A-Za-z0-9]+"
+                #Username="ngModel"
+                ngModel
+                required
+              >
+
+              <div *ngIf="Username.touched">
+                <small class="text-danger" *ngIf="Username.hasError('required')">
+                  Username is required.
+                </small>
+
+                <small class="text-danger" *ngIf="Username.hasError('pattern')">
+                  Only letters and numbers are allowed.
+                </small>
+
+                <small class="text-danger" *ngIf="Username.hasError('minlength')">
+                  Username must contain at least 5 characters.
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group mb-4">
+              <label for="email">Email <span class="text-danger">*</span></label>
+
+              <input
+                type="email"
+                class="form-control"
+                name="email"
+                id="email"
+                placeholder="Enter email address"
+                minlength="6"
+                #email="ngModel"
+                ngModel
+                required
+                email
+              >
+
+              <div *ngIf="email.touched">
+                <small class="text-danger" *ngIf="email.hasError('required')">
+                  Email is required.
+                </small>
+
+                <small class="text-danger" *ngIf="email.hasError('email')">
+                  Please enter a valid email address.
+                </small>
+
+                <small class="text-danger" *ngIf="email.hasError('minlength')">
+                  Email must contain at least 6 characters.
+                </small>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button
+                type="submit"
+                class="btn btn-primary btn-block"
+                [disabled]="signUpform.invalid">
+                Sign Up
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
